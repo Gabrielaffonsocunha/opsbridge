@@ -83,7 +83,7 @@ As rotas `/api` e `/webhooks` exigem token. O `OPSBRIDGE_WEBHOOK_TOKEN` é lido 
 
 1. Inicie a aplicação e envie o alerta fictício da seção anterior.
 2. Envie-o novamente com o mesmo `fingerprint`: a API responde `deduplicated` e mantém um único incidente.
-3. Reenvie o alerta com o mesmo fingerprint e `status: resolved`. Ele passa para o filtro “Resolvidos” no painel.
+3. Reenvie o alerta com o mesmo fingerprint e `status: resolved`; no painel, clique em **Atualizar** e selecione “Resolvidos”.
 
 Exemplo do evento de resolução:
 
