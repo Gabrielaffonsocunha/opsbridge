@@ -79,6 +79,23 @@ O webhook simplificado `/webhooks/zabbix` aceita `alert_name`, `instance`, `seve
 
 As rotas `/api` e `/webhooks` exigem token. O `OPSBRIDGE_WEBHOOK_TOKEN` é lido do ambiente e nunca deve ser commitado.
 
+## Demonstração rápida
+
+1. Inicie a aplicação e envie o alerta fictício da seção anterior.
+2. Envie-o novamente com o mesmo `fingerprint`: a API responde `deduplicated` e mantém um único incidente.
+3. Reenvie o alerta com o mesmo fingerprint e `status: resolved`. Ele passa para o filtro “Resolvidos” no painel.
+
+Exemplo do evento de resolução:
+
+```bash
+curl -X POST http://localhost:8080/webhooks/alertmanager \
+  -H 'Authorization: Bearer SEU_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"alerts":[{"status":"resolved","fingerprint":"demo-api-01","labels":{"alertname":"EndpointDown","instance":"api-demo:8080","severity":"critical"},"annotations":{"summary":"Endpoint de demonstração recuperado"}}]}'
+```
+
+O fluxo mostra a deduplicação por fingerprint e o encerramento do mesmo incidente; não é uma integração de produção com Alertmanager.
+
 ## Testes e CI
 
 Execute localmente com Python 3.12:
